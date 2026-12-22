@@ -1,6 +1,6 @@
 ---
 name: update-github-info
-description: Refresh the GitHub Info page with useful, sourced updates from the GitHub Blog and Changelog.
+description: Refresh the GitHub Info page with useful, sourced updates from the GitHub Blog, Changelog, and Awesome Copilot workflows.
 intent: Keep Mona's GitHub Info page current with concise, practical guidance backed by official GitHub sources.
 on:
   schedule: daily
@@ -14,6 +14,7 @@ network:
   allowed:
     - github.blog
     - github.com
+    - awesome-copilot.github.com
 tools:
   edit: true
   web-fetch: {}
@@ -27,20 +28,23 @@ safe-outputs:
 
 # Update GitHub Info
 
-Read `notes/mona-notes.md` first. Fetch and review both:
+Read `notes/mona-notes.md` first. Fetch and review all three sources:
 
 - https://github.blog/latest/
 - https://github.blog/changelog/
+- https://awesome-copilot.github.com/workflows/
+
+Use web fetch to review the Awesome Copilot workflows source.
 
 Compare relevant, verifiable information from those sources with
 `site/content/github-info.md`. Update that file only when you find a useful,
 current addition for developers that fits Mona's editorial notes. Keep the
-writing short and practical, and link each update to its GitHub Blog or
-Changelog source. Do not invent details or make unrelated edits.
+writing short and practical, and link each update to its source. Do not invent
+details or make unrelated edits.
 
 When you make a substantive update, open one pull request for Mona to review.
 Describe the changes and cite their sources in the pull request. Do not write
 directly to `main` or use any write path other than the configured
-`create-pull-request` safe output. If neither source has a useful update, or
-the page already covers the relevant information, call `noop` with a brief
+`create-pull-request` safe output. If none of the sources has a useful update,
+or the page already covers the relevant information, call `noop` with a brief
 reason.
