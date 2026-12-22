@@ -23,7 +23,7 @@ safe-outputs:
     draft: false
 engine:
   id: copilot
-  model: gpt-5-mini
+  model: gpt-5.6-luna
   model-catalog: false
 ---
 
