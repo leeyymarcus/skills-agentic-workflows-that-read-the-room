@@ -25,6 +25,21 @@ engine:
   id: copilot
   model: gpt-5.6-luna
   model-catalog: false
+steps:
+  - name: Trust workspace for Copilot
+    shell: bash
+    run: |
+      mkdir -p "$HOME/.copilot"
+      config="$HOME/.copilot/config.json"
+      if [ -f "$config" ]; then
+        jq --arg folder "$GITHUB_WORKSPACE" \
+          '.trustedFolders = (((.trustedFolders // []) + [$folder]) | unique)' \
+          "$config" > "$config.tmp"
+      else
+        jq -n --arg folder "$GITHUB_WORKSPACE" \
+          '{trustedFolders: [$folder]}' > "$config.tmp"
+      fi
+      mv "$config.tmp" "$config"
 ---
 
 # Update GitHub Info
