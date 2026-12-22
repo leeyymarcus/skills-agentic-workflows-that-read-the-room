@@ -9,9 +9,11 @@ permissions:
   contents: read
 network:
   allowed:
+    - defaults
     - github.blog
     - github.com
     - awesome-copilot.github.com
+engine: copilot
 tools:
   edit: true
   web-fetch: {}
@@ -21,7 +23,6 @@ safe-outputs:
       - site/content/github-info.md
     base-branch: main
     draft: false
-engine: copilot
 ---
 
 # Update GitHub Info
