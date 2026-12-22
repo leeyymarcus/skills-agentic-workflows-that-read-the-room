@@ -24,7 +24,7 @@ safe-outputs:
       - site/content/github-info.md
     base-branch: main
     draft: false
-model: sonnet
+model: gpt-5.6
 ---
 
 # Update GitHub Info
