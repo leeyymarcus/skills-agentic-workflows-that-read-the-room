@@ -24,7 +24,7 @@ safe-outputs:
       - site/content/github-info.md
     base-branch: main
     draft: false
-model: openai/gpt-5.6-luna
+model: router/balanced
 ---
 
 # Update GitHub Info
