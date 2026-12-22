@@ -3,31 +3,24 @@ name: update-github-info
 description: Refresh the GitHub Info page with useful, sourced updates from the GitHub Blog, Changelog, and Awesome Copilot workflows.
 intent: Keep Mona's GitHub Info page current with concise, practical guidance backed by official GitHub sources.
 on:
-  schedule: daily
   workflow_dispatch:
-permissions:
-  contents: read
-network:
-  allowed:
-    - github.blog
-    - github.com
-    - awesome-copilot.github.com
-  hosted-web:
-    allowed:
-      - github.blog
-      - awesome-copilot.github.com
-tools:
-  edit: true
-  web-fetch: {}
+  schedule:
+    - cron: '17 9 * * *'
 safe-outputs:
   create-pull-request:
-    allowed-files:
-      - site/content/github-info.md
-    base-branch: main
-    draft: false
-
-engine: codex
-model: openai/gpt-5.6-luna
+    title-prefix: "[mona] "
+    draft: true
+    fallback-as-issue: false
+tools:
+  edit:
+  web-fetch:
+network:
+  allowed:
+    - github.com
+    - github.blog
+engine:
+   id: copilot
+   copilot-sdk: true
 ---
 
 # Update GitHub Info
