@@ -3,7 +3,7 @@ name: update-github-info
 description: Refresh the GitHub Info page with useful, sourced updates from the GitHub Blog, Changelog, and Awesome Copilot workflows.
 intent: Keep Mona's GitHub Info page current with concise, practical guidance backed by official GitHub sources.
 model-routing: false
-model: gpt-4.1
+model: agent
 on:
   schedule: daily
   workflow_dispatch:
