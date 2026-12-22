@@ -15,8 +15,8 @@ network:
     - awesome-copilot.github.com
 engine:
   id: copilot
-  model: gpt-5-mini
-model-routing: false
+  copilot-sdk: true
+  model: gpt-5.6-luna
 tools:
   edit: true
   web-fetch: {}
@@ -26,6 +26,7 @@ safe-outputs:
       - site/content/github-info.md
     base-branch: main
     draft: false
+
 ---
 
 # Update GitHub Info
