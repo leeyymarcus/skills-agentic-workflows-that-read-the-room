@@ -24,7 +24,7 @@ safe-outputs:
       - site/content/github-info.md
     base-branch: main
     draft: false
-model: router/balanced
+model: sonnet
 ---
 
 # Update GitHub Info
