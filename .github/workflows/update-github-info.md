@@ -11,7 +11,6 @@ network:
   allowed:
     - github.blog
     - github.com
-    - release-assets.githubusercontent.com
     - awesome-copilot.github.com
 tools:
   edit: true
@@ -22,25 +21,7 @@ safe-outputs:
       - site/content/github-info.md
     base-branch: main
     draft: false
-engine:
-  id: copilot
-  copilot-sdk: true
-  model: gpt-5.6-luna
-steps:
-  - name: Trust workspace for Copilot
-    shell: bash
-    run: |
-      mkdir -p "$HOME/.copilot"
-      config="$HOME/.copilot/config.json"
-      if [ -f "$config" ]; then
-        jq --arg folder "$GITHUB_WORKSPACE" \
-          '.trustedFolders = (((.trustedFolders // []) + [$folder]) | unique)' \
-          "$config" > "$config.tmp"
-      else
-        jq -n --arg folder "$GITHUB_WORKSPACE" \
-          '{trustedFolders: [$folder]}' > "$config.tmp"
-      fi
-      mv "$config.tmp" "$config"
+engine: copilot
 ---
 
 # Update GitHub Info
