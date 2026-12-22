@@ -24,7 +24,8 @@ safe-outputs:
     draft: false
 engine:
   id: copilot
-  model: gpt-5.6-sol
+  copilot-sdk: true
+  model: gpt-5.6-luna
 steps:
   - name: Trust workspace for Copilot
     shell: bash
