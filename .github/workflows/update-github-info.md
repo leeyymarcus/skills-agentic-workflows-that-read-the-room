@@ -25,6 +25,8 @@ engine:
   id: copilot
   model: gpt-5.6-luna
   model-catalog: false
+  fallback-models:
+    - gpt-5.6-sol
 steps:
   - name: Trust workspace for Copilot
     shell: bash
