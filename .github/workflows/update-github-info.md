@@ -22,9 +22,9 @@ safe-outputs:
     base-branch: main
     draft: false
 engine:
-   id: copilot
-   copilot-sdk: true
-model: router  
+  id: copilot
+  model: gpt-5-mini
+  model-catalog: false
 ---
 
 # Update GitHub Info
