@@ -7,14 +7,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-engine:
-  id: copilot
-  copilot-sdk: true
 network:
   allowed:
     - github.blog
     - github.com
     - awesome-copilot.github.com
+  hosted-web:
+    allowed:
+      - github.blog
+      - awesome-copilot.github.com
 tools:
   edit: true
   web-fetch: {}
@@ -24,7 +25,9 @@ safe-outputs:
       - site/content/github-info.md
     base-branch: main
     draft: false
-model: gpt-5.6-luna
+
+engine: codex
+model: openai/gpt-5.6-luna
 ---
 
 # Update GitHub Info
