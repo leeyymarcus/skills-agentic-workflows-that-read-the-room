@@ -13,7 +13,10 @@ network:
     - github.blog
     - github.com
     - awesome-copilot.github.com
-engine: copilot
+engine:
+  id: copilot
+  model: gpt-5-mini
+model-routing: false
 tools:
   edit: true
   web-fetch: {}
