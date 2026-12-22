@@ -24,7 +24,7 @@ safe-outputs:
       - site/content/github-info.md
     base-branch: main
     draft: false
-model: gpt-5.6
+model: gpt-5.6-luna
 ---
 
 # Update GitHub Info
